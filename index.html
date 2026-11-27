@@ -480,9 +480,8 @@ video::cue{background:rgba(2,11,29,.8);color:#fff;font-family:"Plus Jakarta Sans
       <span class="kicker">Advertising spots</span>
       <div class="ads-grid">
         <figure class="ad">
-          <video controls playsinline preload="metadata" poster="ad-1.jpg">
+          <video id="ad1" controls playsinline preload="metadata" poster="ad-1.jpg">
             <source src="ad-1.mp4" type="video/mp4">
-            <track kind="subtitles" src="ad-1.en.vtt" srclang="en" label="English" default>
           </video>
           <figcaption>Spot 1 · in French, with English subtitles</figcaption>
         </figure>
@@ -866,6 +865,15 @@ document.getElementById('shareBtn').addEventListener('click',()=>{
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   window.addEventListener('resize',update);
   update();
+})();
+</script>
+<script>
+// ----- Sous-titres anglais du spot 1 -----
+(function(){
+  var v=document.getElementById('ad1');if(!v||!window.VTTCue)return;
+  var t=v.addTextTrack('subtitles','English','en');
+  [[3.0, 6.0, "CEO: Ah, come and see the results."], [6.0, 9.5, "CEO: Because here at OceanForge, we run real tests…"], [9.5, 15.0, "CEO: …to guarantee quality, reliability and customer satisfaction."], [15.0, 19.5, "CEO: But our amazing brand ambassador will tell you more about it."], [19.5, 21.5, "CEO: Here is Franck Le Bar."], [21.5, 23.5, "Franck Le Bar: Hello, I'm Franck Le Bar."], [24.5, 30.0, "I'm here at OceanForge to present these magnificent boats…"], [30.0, 36.0, "…which combine comfort and performance, and fully live up to their role as fishing boats."], [36.0, 39.0, "I hope they will satisfy you completely."]].forEach(function(c){t.addCue(new VTTCue(c[0],c[1],c[2]));});
+  t.mode='showing';
 })();
 </script>
 </body>
